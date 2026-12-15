@@ -1,0 +1,24 @@
+.venv/
+__pycache__/
+*.egg-info/
+build/
+dist/
+.DS_Store
+
+# Ignore imaging data and generated masks by default.
+*.[dD][cC][mM]
+*.[dD][iI][cC][oO][mM]
+*.[nN][iI][iI]
+*.[nN][iI][iI].[gG][zZ]
+
+# Ignore every fixture and local scan folder, including sidecars and
+# extensionless DICOMs, except the two deterministic demo files below.
+/fixtures/*
+!/fixtures/desktop-demo/
+/fixtures/desktop-demo/*
+!/fixtures/desktop-demo/mri/
+!/fixtures/desktop-demo/ct/
+/fixtures/desktop-demo/mri/*
+/fixtures/desktop-demo/ct/*
+!/fixtures/desktop-demo/mri/synthetic_mri.nii.gz
+!/fixtures/desktop-demo/ct/synthetic_ct.nii.gz

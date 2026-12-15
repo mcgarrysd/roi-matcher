@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="881" viewBox="0 0 1280 881" role="img" aria-labelledby="title description">
+  <title id="title">ROI Matcher desktop mockup</title>
+  <desc id="description">Two synthetic thigh scans with independent axial navigation, a shared secondary plane, a 3D box with shared dimensions, and native-space output filenames with a common collision suffix.</desc>
+  <style>
+    text { font-family: system-ui, Helvetica, sans-serif; fill: #edf3f8; font-size: 15px; }
+    .title { font-size: 29px; font-weight: 650; }
+    .heading { font-size: 17px; font-weight: 650; }
+    .sub { fill: #aebdcb; font-size: 14px; }
+    .small { fill: #aebdcb; font-size: 13px; }
+    .mono { font-family: Menlo, monospace; font-size: 13px; }
+    .accent { fill: #83e4d4; }
+    .dark { fill: #102822; font-weight: 700; }
+    .panel { fill: #17212c; stroke: #354457; }
+    .field { fill: #202d3c; stroke: #415269; }
+    .viewport { fill: #0a0f15; }
+  </style>
+  <rect width="1280" height="881" fill="#101720"/>
+  <text x="32" y="47" class="title">ROI Matcher</text>
+  <text x="1148" y="44" text-anchor="end" class="sub">Synthetic thigh pair · desktop mockup</text>
+  <a xlink:href="../README.md#help" aria-label="Open Help documentation">
+    <rect x="1164" y="22" width="84" height="34" rx="6" class="field"/>
+    <text x="1206" y="44" text-anchor="middle">Help</text>
+  </a>
+
+  <rect x="32" y="69" width="1216" height="64" rx="10" class="panel"/>
+  <text x="49" y="107" class="small">Secondary plane</text>
+  <rect x="160" y="84" width="176" height="34" rx="6" class="field"/>
+  <rect x="161" y="85" width="82" height="32" rx="5" fill="#33514f"/>
+  <text x="173" y="107">Coronal</text><text x="251" y="107" class="sub">Sagittal</text>
+  <text x="363" y="107" class="small">ROI mode</text>
+  <rect x="432" y="84" width="183" height="34" rx="6" class="field"/>
+  <rect x="433" y="85" width="97" height="32" rx="5" fill="#33514f"/>
+  <text x="481" y="107" text-anchor="middle">3D box</text><text x="540" y="107" class="sub">Full slice</text>
+  <text x="641" y="107" class="small">Width</text><rect x="686" y="84" width="83" height="34" rx="6" class="field"/>
+  <text x="700" y="107">__WIDTH__ mm</text>
+  <text x="791" y="107" class="small">Height</text><rect x="840" y="84" width="83" height="34" rx="6" class="field"/>
+  <text x="854" y="107">__HEIGHT__ mm</text>
+  <text x="945" y="107" class="small">Depth</text><rect x="991" y="84" width="83" height="34" rx="6" class="field"/>
+  <text x="1005" y="107">__DEPTH__ mm</text>
+
+__VIEWS__
+
+  <rect x="32" y="748" width="1216" height="101" rx="10" class="panel"/>
+  <text x="49" y="773" class="heading">Ready to save</text>
+  <text x="49" y="799" class="mono">mri/synthetic_mri_matched_roi_1532.nii.gz</text>
+  <text x="49" y="825" class="mono">ct/synthetic_ct_matched_roi_1532.nii.gz</text>
+  <text x="490" y="800" class="small">An output name already exists. Both masks will use _1532.</text>
+  <rect x="1038" y="777" width="191" height="42" rx="7" fill="#83e4d4"/>
+  <text x="1133" y="803" text-anchor="middle" class="dark">Save mask pair</text>
+
+</svg>
