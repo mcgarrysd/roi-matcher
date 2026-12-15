@@ -1,45 +1,66 @@
 # ROI Matcher
 
-ROI Matcher is a Python desktop tool for manually selecting an axial level and ROI on two thigh images. Either side can load any supported modality. Save one binary mask beside each source NIfTI. The project includes the [desktop mockup](docs/ui-mockup.svg) and a synthetic thigh pair for trying both ROI modes.
+ROI Matcher helps you place a region of interest in the same anatomical area on two different types of scans, such as an MRI and a CT, when aligning the scans by registration is difficult. You find the matching level by eye and place an ROI on each scan. The app saves a separate mask beside each source image, on that image’s original voxel grid. The scans can have different resolutions and fields of view.
 
-## Run the desktop app
+## Before you start
 
-From this directory, activate the local environment and open the generated demo pair:
+- Use two 3D NIfTI files ending in `.nii` or `.nii.gz`.
+- **Check the voxel dimensions in both NIfTI headers.** The header must state the correct physical size of each voxel along all three axes, including the spacing between slices, and declare the spatial units. The app uses those values to draw and save a box in millimetres. If the header is wrong, a box labelled `20 mm` can cover the wrong amount of tissue.
+
+## Install on a Mac
+
+These steps are for macOS 14 or newer. You only need to install the app once per copy of the project folder.
+
+1. Install **Python 3.12** using the macOS installer from [Python.org](https://www.python.org/downloads/macos/). If you already have Python 3.12, skip the installer.
+2. Sign in to GitHub and check that you can open the [ROI Matcher repository](https://github.com/mcgarrysd/roi-matcher). If you cannot see it, ask the repository owner for access.
+3. Open **Terminal** using Spotlight. Run `git --version`. If macOS prompts you to install command line tools, complete that installation and run `git --version` again.
+4. If Git is already set up to access private GitHub repositories, skip this step. Otherwise, install the [GitHub command-line tool](https://github.com/cli/cli/blob/trunk/docs/install_macos.md) and run the two lines below. Follow the browser prompts after the first line and sign in with the GitHub account that can access ROI Matcher.
+
+   ```sh
+   gh auth login --hostname github.com --git-protocol https --web
+   gh auth setup-git --hostname github.com
+   ```
+
+5. Paste these commands into Terminal one line at a time, pressing Return after each line. The first line of output should start with `Python 3.12`. If it doesn’t, check that Python 3.12 was installed and reopen Terminal before continuing.
+
+   ```sh
+   python3.12 --version
+   cd ~/Downloads
+   git clone https://github.com/mcgarrysd/roi-matcher.git
+   cd roi-matcher
+   python3.12 -m venv .venv
+   source .venv/bin/activate
+   python -m pip install '.[desktop]'
+   ```
+
+   The `.venv` folder keeps the app’s Python packages together. After activation, you should see `(.venv)` at the start of the Terminal prompt. Wait for the installation command to finish before opening the app.
+
+## Open the app
+
+Run these commands in Terminal each time you start a new session:
 
 ```sh
+cd ~/Downloads/roi-matcher
 source .venv/bin/activate
-roi-matcher \
-  fixtures/desktop-demo/mri/synthetic_mri.nii.gz \
-  fixtures/desktop-demo/ct/synthetic_ct.nii.gz
+roi-matcher
 ```
 
-For a fresh checkout, create `.venv` with Python 3.12 or newer, activate it, run `python -m pip install -e '.[desktop,mockup]'`, and generate the pair with `roi-matcher-fixture fixtures/desktop-demo`. Run `roi-matcher` without paths to pick the two files.
+Choose the first scan in the file picker, then choose the second. To practise first, open these two files from the `roi-matcher` folder, in this order:
 
-## Help
+1. `fixtures/desktop-demo/mri/synthetic_mri.nii.gz`
+2. `fixtures/desktop-demo/ct/synthetic_ct.nii.gz`
 
-1. Load two NIfTI volumes. Use the independent axial sliders to find the same anatomical level by eye. The dashed line in each secondary panel marks the current axial slice in that scan. Switch between coronal and sagittal with the shared control.
-2. Choose **3D box** for a volume. Set a common width, height, and depth in millimetres and click once on each axial image. The box stays where you placed it as you scroll or zoom. Use **Clear box** to place it again. In **Full slice** mode, the selection follows each axial slider and clicking moves the secondary view through that point.
-3. Select **Save mask pair** to write one mask beside each source NIfTI. If either base output name exists, both files get the same local time suffix (`HHmm`, such as `_1532`). Saving again with that suffix replaces the suffixed outputs.
+These scans are synthetic. The small ridge on the thigh bone is centred at **slice 41** on the MRI and **slice 59** on the CT. Try those slices to see how the same feature can appear at different slice numbers.
 
-## Generate the demo images
+## Match an ROI and save it
 
-From this directory with Python 3.12 or newer:
+1. **Find the same anatomical level.** Move the slider under each top image independently. Use a landmark you can see on both scans. The lower panes show the leg from the side or front, and the dashed line marks the level of the top slice. The button at the bottom switches both lower panes between coronal and sagittal. Scroll over an image to zoom and use **Reset view** to fit it again.
+2. **Choose the ROI mode.** For **3D box**, enter the width, height, and depth in millimetres using the dimensions specified for your study. Click once to place the box on each top image. Each box stays in place as you browse other slices. To move it, click **Clear box** on that scan and place it again. For **Full slice**, use each slider to select a whole slice. A click in this mode adjusts the lower view.
+3. **Check both overlays.** The shaded area shows what will be saved. For a box, review its depth in the lower view. If the app reports that a box extends outside the image, reduce its size if your study allows it or clear it and choose a valid location.
+4. **Click Save mask pair.** The app shows the locations of both saved files. For example, `thigh_mri.nii.gz` produces `thigh_mri_matched_roi.nii.gz` in the same folder. If either base output name exists, both new names get the same local hour-and-minute suffix, such as `_1532`. A later save with that suffix replaces those suffixed files, even on another date. Rename or move any masks you need to keep before saving another pair with the same suffix.
 
-```sh
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -e '.[mockup]'
-roi-matcher-fixture fixtures/demo
-python docs/render_mockup.py
-```
+To work on another pair, close the window and run `roi-matcher` again in the same Terminal session. If you see `command not found: roi-matcher`, return to the project folder and run `source .venv/bin/activate` before launching.
 
-The fixture command writes `fixtures/demo/mri/synthetic_mri.nii.gz` and `fixtures/demo/ct/synthetic_ct.nii.gz`. The mockup renderer samples the same generator in memory. The phantom has a femoral shaft, anterior quadriceps compartments, and a small cortical ridge at the demonstration level. In the display, the ridge centre is MRI slice **41 of 76** and CT slice **59 of 112** (one-based, inferior to superior). The arrays have different spacing, coverage, contrast, and scanner-coordinate origins. The mockup illustrates a 28 × 20 × 36 mm box. Those dimensions and the synthetic intensities are demonstration values. Use Sean’s thigh data later to assess coverage, orientation, and usability.
+## License
 
-## Implementation handoff
-
-1. **Image geometry and mask core.** In `roi_matcher.core`, `load_image(path)` returns a `LoadedImage` with `source_path`, `native_image`, `display_data`, `spacing_mm`, and the forward and inverse orientation transforms. The input must be scalar 3D NIfTI with declared spatial units. Metres and microns are converted to millimetres for selection. The display uses NiBabel's effective affine and reorders or flips axes to increase towards right, anterior, and superior. The core rejects sheared affines and axes more than 5° from cardinal directions. This angle is a provisional software limit.
-
-   Construct `RoiSelection.box((x, y, z), (width_mm, height_mm, depth_mm))` or `RoiSelection.full_slice(z)`. Display indices are zero-based, with integer coordinates at voxel centres. A box may touch the field-of-view edge, which lies half a voxel beyond the outermost centre. Inclusion is on all three axes and includes voxel centres on the boundary within a numerical tolerance of one millionth of a voxel. Empty or out-of-bounds boxes raise `ValueError`. Use `display_roi_slices(image, selection)` for the exact occupied index ranges in the preview. `create_native_mask(image, selection)` returns an unsaved binary `uint8` NIfTI in the native grid with the source affine, qform/sform, and spatial units.
-2. **Desktop panes.** `DesktopPanes(left, right)` in `roi_matcher.viewer` takes two `LoadedImage` objects and exposes `left` and `right` scan panes. Each pane exposes its `loaded_image`, current `selection`, and a `selection_changed` signal. Use `display_roi_slices` to validate selections before enabling paired save. The PySide6 and PyQtGraph preview has independent sliders, a shared coronal/sagittal button below the panes, fixed translucent overlays from the mask core, aspect-locked views with wheel zoom, reset, and a Help dialog. One automatic display window per scan keeps the contrast stable as you scroll.
-3. **Paired save.** `save_mask_pair(left, right)` in `roi_matcher.export` takes one `(LoadedImage, RoiSelection)` tuple per scan. It writes `<source-stem>_matched_roi.nii.gz` beside each source. If either base path exists, both names receive the same local `HHmm` suffix. The same clock minute on a later date also reuses those suffixed paths. The exporter requires distinct output paths, stages both masks before publishing, and rolls back a partial save, restoring any mask it replaced. The app reports both paths after success.
-4. **Smoke check.** Install locally and launch the GUI. Match the landmark by eye, switch secondary planes, and save each ROI mode. On reload, verify voxel membership, native geometry, extent over multiple slices in the box example, and single-plane coverage in full-slice mode. Include an axis permutation or flip derived from the synthetic inputs. Test a collision on only one base path, then save again with the same time suffix to check replacement. Simulate a failed second save to check rollback, including when the first path already had a suffixed file. The synthetic trial checks software behaviour. Study-level matching remains a separate evaluation.
+ROI Matcher is licensed under the [GNU General Public License v3.0](LICENSE).
